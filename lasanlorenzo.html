@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Sanlorenzo FC - Tienda Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a3a1a 50%, #000000 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(to right, #0d3d0d, #1a1a1a, #000000);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.8);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .title h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .title p {
+            font-size: 0.9rem;
+            color: #86efac;
+        }
+
+        .cart-btn {
+            background: white;
+            color: #000000;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .cart-btn:hover {
+            background: #86efac;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+            transform: translateX(-5px);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #15803d, #000000);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .customization-modal {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .customization-modal h2 {
+            font-size: 2rem;
+            color: #000000;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border: 2px solid #333333;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #15803d;
+        }
+
+        .form-group input {
+            text-transform: uppercase;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .button-group button {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        .cart-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+            padding: 2rem;
+        }
+
+        .cart-container h2 {
+            font-size: 2rem;
+            color: #000000;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .cart-empty svg {
+            width: 64px;
+            height: 64px;
+            color: #d1d5db;
+            margin: 0 auto 1rem;
+        }
+
+        .cart-empty p {
+            font-size: 1.2rem;
+            color: #6b7280;
+        }
+
+        .cart-item {
+            border: 2px solid #333333;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h3 {
+            font-size: 1.3rem;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-details {
+            color: #666;
+            margin: 0.5rem 0;
+        }
+
+        .cart-item-details p {
+            margin: 0.3rem 0;
+        }
+
+        .cart-item-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #15803d;
+            margin-top: 0.5rem;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .delete-btn:hover {
+            color: #dc2626;
+        }
+
+        .cart-total {
+            border-top: 3px solid #000000;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .total-label {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .alias-box {
+            background: #f3f4f6;
+            border: 2px solid #000000;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alias-box p {
+            color: #000000;
+            font-size: 1.1rem;
+        }
+
+        .alias-box .alias-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #15803d;
+            margin-top: 0.3rem;
+        }
+
+        .payment-note {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-note p {
+            color: #92400e;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .checkout-buttons button {
+            flex: 1;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        footer {
+            background: linear-gradient(to right, #000000, #15803d, #000000);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                gap: 1rem;
+            }
+
+            .title h1 {
+                font-size: 1.3rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group,
+            .checkout-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="./logo.jpeg" alt="Logo" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="title">
+                    <h1>LA SANLORENZO FC</h1>
+                    <p>Tienda Oficial</p>
+                </div>
+            </div>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Carrito
+                <span class="cart-count hidden" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Products View -->
+        <div id="productsView">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Customization View -->
+        <div id="customizationView" class="hidden">
+            <button class="back-btn" onclick="cancelCustomization()">
+                ← Volver a productos
+            </button>
+            <div class="customization-modal">
+                <h2 id="customTitle">Personalizar Producto</h2>
+                
+                <div class="form-group">
+                    <label>Talle</label>
+                    <select id="sizeSelect">
+                        <option value="">Seleccionar talle</option>
+                        <option value="S">S (Small)</option>
+                        <option value="M">M (Medium)</option>
+                        <option value="L">L (Large)</option>
+                        <option value="XL">XL (Extra Large)</option>
+                        <option value="XXL">XXL (Extra Extra Large)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre (para la espalda)</label>
+                    <input type="text" id="nameInput" placeholder="Ej: GONZALEZ" maxlength="15">
+                </div>
+
+                <div class="form-group">
+                    <label>Número</label>
+                    <input type="number" id="numberInput" placeholder="Ej: 10" min="0" max="99">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="cancelCustomization()">Cancelar</button>
+                    <button class="btn-primary" onclick="addToCart()">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart View -->
+        <div id="cartView" class="hidden">
+            <button class="back-btn" onclick="backToProducts()">
+                ← Volver a productos
+            </button>
+            <div class="cart-container">
+                <h2>Mi Carrito</h2>
+                <div id="cartItems">
+                    <!-- Cart items will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p style="font-size: 1.2rem; font-weight: bold;">LA SANLORENZO FC</p>
+        <p style="color: #86efac; font-size: 0.9rem;">Est. 2023</p>
+        <p style="margin-top: 0.5rem;">WhatsApp: +54 9 11 7601-2485</p>
+        <p>Alias: eze.marin10</p>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: 'Conjunto de Partido',
+                price: 15000,
+                description: 'Camiseta + Short oficial' ,
+                image: 'ruta/a/tu/foto-conjunto.jpg',
+            },
+            {
+                id: 2,
+                name: 'Remera de Entrenamiento',
+                price: 8000,
+                description: 'Remera técnica de entrenamiento' ,
+                image: 'ruta/a/tu/foto-remera.jpg',
+            }
+        ];
+
+        let cart = [];
+        let selectedProduct = null;
+
+        function init() {
+            renderProducts();
+            updateCartCount();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">⚽</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-footer">
+                            <span class="price">$${product.price}</span>
+                            <button class="btn-primary" onclick="selectProduct(${product.id})">
+                                Personalizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectProduct(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            document.getElementById('customTitle').textContent = `Personalizar ${selectedProduct.name}`;
+            document.getElementById('productsView').classList.add('hidden');
+            document.getElementById('customizationView').classList.remove('hidden');
+            document.getElementById('cartView').classList.add('hidden');
+        }
+
+        function cancelCustomization() {
+            selectedProduct = null;
+            document.getElementById('sizeSelect').value = '';
+            document.getElementById('nameInput').value = '';
+            document.getElementById('numberInput').value = '';
+            document.getElementById('productsView').classList.remove('hidden');
+            document.getElementById('customizationView').classList.add('hidden');
+        }
+
+        function backToProducts() {
+            document.getElementById('cartView').classList.add('hidden');
+            document.getElementById('productsView').classList.remove('hidden');
+            document.getElementById('customizationView').classList.add('hidden');
+        }
+
+        function addToCart() {
+            const size = document.getElementById('sizeSelect').value;
+            const name = document.getElementById('nameInput').value.toUpperCase();
+            const number = document.getElementById('numberInput').value;
+
+            if (!size || !name || !number) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            const cartItem = {
+                ...selectedProduct,
+                customization: { size, name, number },
+                cartId: Date.now()
+            };
+
+            cart.push(cartItem);
+            updateCartCount();
+            alert('Producto agregado al carrito');
+            cancelCustomization();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cartCount');
+            if (cart.length > 0) {
+                countEl.textContent = cart.length;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+        }
+
+        function toggleCart() {
+            const cartView = document.getElementById('cartView');
+            const productsView = document.getElementById('productsView');
+            const customView = document.getElementById('customizationView');
+
+            if (cartView.classList.contains('hidden')) {
+                cartView.classList.remove('hidden');
+                productsView.classList.add('hidden');
+                customView.classList.add('hidden');
+                renderCart();
+            } else {
+                cartView.classList.add('hidden');
+                productsView.classList.remove('hidden');
+            }
+        }
+
+        function renderCart() {
+            const cartItemsEl = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="cart-empty">
+                        <p>🛒</p>
+                        <p>Tu carrito está vacío</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            cartItemsEl.innerHTML = `
+                ${cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <div class="cart-item-details">
+                                <p><strong>Talle:</strong> ${item.customization.size}</p>
+                                <p><strong>Nombre:</strong> ${item.customization.name}</p>
+                                <p><strong>Número:</strong> ${item.customization.number}</p>
+                            </div>
+                            <div class="cart-item-price">$${item.price}</div>
+                        </div>
+                        <button class="delete-btn" onclick="removeFromCart(${item.cartId})">
+                            🗑️
+                        </button>
+                    </div>
+                `).join('')}
+
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span class="total-label">Total:</span>
+                        <span class="total-amount">$${total}</span>
+                    </div>
+
+                    <div class="alias-box">
+                        <p><strong>Alias para transferencia:</strong></p>
+                        <p class="alias-value">eze.marin10</p>
+                    </div>
+
+                    <div class="payment-note">
+                        <p>⚠️ Si ya has hecho el pago, manda por favor el comprobante</p>
+                    </div>
+
+                    <div class="checkout-buttons">
+                        <button class="btn-secondary" onclick="backToProducts()">
+                            Seguir Comprando
+                        </button>
+                        <button class="btn-primary whatsapp-btn" onclick="sendWhatsApp()">
+                            <span>📱</span> Comprar por WhatsApp
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendWhatsApp() {
+            if (cart.length === 0) {
+                alert('El carrito está vacío');
+                return;
+            }
+
+            let message = '¡Hola! Quiero hacer un pedido:\n\n';
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name}\n`;
+                message += `   Talle: ${item.customization.size}\n`;
+                message += `   Nombre: ${item.customization.name}\n`;
+                message += `   Número: ${item.customization.number}\n\n`;
+            });
+
+            message += `Alias para transferencia: eze.marin10`;
+
+            const whatsappUrl = `https://wa.me/5491176012485?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
